@@ -16,6 +16,9 @@ class Settings(BaseSettings):
     LLM_PROVIDER: Literal["ollama", "openai", "anthropic", "deepseek"] = "ollama"
     OLLAMA_BASE_URL: str = "http://host.docker.internal:11434"
     OLLAMA_MODEL: str = ""
+    # LOCAL FORK PATCH: lets the "ollama" provider talk to any OpenAI-compatible
+    # Chat Completions endpoint (e.g. NVIDIA build) that requires a bearer key.
+    OLLAMA_API_KEY: str = "ollama"
     EXERCISE_GENERATION_TIMEOUT_SECONDS: int = Field(default=600, ge=1)
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = ""

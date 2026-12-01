@@ -677,7 +677,7 @@ class LLMAdapter:
         if self.provider == "ollama":
             return _CompatibleChatClient(
                 base_url=f"{self._settings.OLLAMA_BASE_URL}/v1",
-                api_key="ollama",
+                api_key=self._settings.OLLAMA_API_KEY or "ollama",  # LOCAL FORK PATCH
             )
         if self.provider == "openai":
             # The SDK checks static keys before loading OPENAI_CUSTOM_HEADERS.

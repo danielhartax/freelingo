@@ -1,0 +1,8 @@
+# Overlay local deste fork (NÃO existe no upstream, então não gera conflito ao atualizar).
+# Uso: docker compose -f docker-compose.dev.yml -f docker-compose.local.yml --env-file .env up -d --build
+# Repassa ao backend a chave do provedor OpenAI-compatível usado no caminho "ollama"
+# (ver patch "LOCAL FORK PATCH" em backend/app/core/config.py e backend/app/services/llm_adapter.py).
+services:
+  backend:
+    environment:
+      OLLAMA_API_KEY: ${NVIDIA_API_KEY:-ollama}
