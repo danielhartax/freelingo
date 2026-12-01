@@ -3,6 +3,7 @@
 Última atualização: 2026-11-30 (conta Claude da empresa) — fork criado, patch aplicado, falta Docker
 
 ## Feito
+- [x] Trava anti-push no `upstream` ativada (push URL desativado) e documentada em `CLAUDE.md`.
 - [x] Repositório upstream clonado em `D:\Projetos Hartax\Freelingo` (versão 1.14.25, commit dc76d4b2); remote `upstream`.
 - [x] Código lido; contexto criado (`CLAUDE.md`, `_local/*`).
 - [x] Ollama já instalado no notebook; modelo local `qwen3:4b-instruct-2507-q4_K_M` baixado (plano C/reserva).
@@ -17,7 +18,10 @@
 ## Pendente (em ordem)
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).
-3. [ ] Instalar **Docker Desktop** (WSL2) — não está instalado.
+3. [ ] Instalar **WSL2** e depois o **Docker Desktop** (nenhum dos dois instalado). Passos, um por vez com o usuário:
+       (a) abrir PowerShell como administrador; (b) `wsl --install --no-distribution`; (c) reiniciar o PC;
+       (d) instalar Docker Desktop (`winget install -e --id Docker.DockerDesktop`) e aceitar os termos; (e) abrir, esperar
+       o ícone ficar verde; (f) `docker --version` e `docker run hello-world`.
 4. [ ] Completar o `.env` para o stack: `POSTGRES_*`, `REDIS_PASSWORD`, `SECRET_KEY` (gerar, ex. `openssl rand -hex 32`),
        `DATA_PATH`, `AVAILABLE_TARGET_LANGUAGES`, `ALLOW_REGISTRATION`, e voz: `TTS_PROVIDER=local`/`STT_PROVIDER=local`
        (Kokoro/Whisper locais; ver nota abaixo) — a decisão de voz ainda NÃO foi tomada/testada.

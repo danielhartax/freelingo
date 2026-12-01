@@ -12,7 +12,11 @@ Hartax e conta pessoal), então o contexto vive em arquivos, não na conversa.
 
 ## Regras de trabalho
 - Idioma com o usuário: português (Brasil).
-- Remotes: `origin` = fork do usuário; `upstream` = artcc/freelingo. **Nunca dar push no upstream.**
+- Remotes: `origin` = fork do usuário; `upstream` = artcc/freelingo. **NUNCA dar push no upstream.**
+  Trava técnica: o push URL do `upstream` está como `DISABLED_never_push_to_upstream`, então o git recusa.
+  **Não remover essa trava.** Se faltar (`git remote -v` deve mostrar isso), refaça:
+  `git remote set-url --push upstream DISABLED_never_push_to_upstream`. Sempre usar `git push origin main`.
+- Guiar o usuário **um passo por vez**, mesmo os mínimos, esperando ele confirmar cada um.
 - Atualizar do original: `git fetch upstream && git merge upstream/main` (detalhes em `_local/CONTEXT.md`).
 - Nunca gravar segredos (chaves de API, senhas, `.env` real) em arquivos versionados.
 - Arquivos `CLAUDE.md` e `_local/` são só nossos; não existem no upstream, então não geram conflito.

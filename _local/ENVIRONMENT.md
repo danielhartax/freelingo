@@ -17,3 +17,9 @@
 - Contas Claude: uma da empresa (Hartax) e uma pessoal. Ambas usam esta mesma pasta; o contexto fica em
   `CLAUDE.md` + `_local/`.
 - Segredos (chaves OpenAI/Anthropic/etc., senhas) **nunca** vão para o repositório; usar `.env` local.
+
+## Estado do Windows (checado em 2026-11-30)
+- RAM 15,8 GB. Virtualização ativa (hipervisor presente). `winget` disponível.
+- **WSL NÃO instalado** (`wsl --status` diz que não está instalado) e **Docker não instalado**: instalar WSL2 (pede admin e
+  reinício) e depois o Docker Desktop (backend WSL2).
+- Python 3.13 local (o projeto usa 3.14 dentro do container; não rodar o backend fora do Docker).
