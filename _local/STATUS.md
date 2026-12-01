@@ -18,12 +18,9 @@
 ## Pendente (em ordem)
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).
-3. [ ] Instalar **WSL2** e depois o **Docker Desktop** (nenhum dos dois instalado). Passos, um por vez com o usuário:
-       **Progresso 2026-12-01: (a) e (b) feitos (`wsl --install --no-distribution` concluído); falta reiniciar o PC (c).**
-       (a) abrir PowerShell como administrador; (b) `wsl --install --no-distribution`; (c) reiniciar o PC;
-       (d) instalar Docker Desktop (`winget install -e --id Docker.DockerDesktop`) e aceitar os termos; (e) abrir, esperar
-       o ícone ficar verde; (f) `docker --version` e `docker run hello-world`.
-4. [ ] Completar o `.env` para o stack: `POSTGRES_*`, `REDIS_PASSWORD`, `SECRET_KEY` (gerar, ex. `openssl rand -hex 32`),
+3. [x] WSL2 (3.0.5.0) e Docker Desktop (29.10.1, Compose 5.8.1) instalados e testados com hello-world em 2026-12-01.
+       Em shells novos do Claude o docker pode não estar no PATH: `$env:Path += ";C:\Program Files\Docker\Dockeresourcesin"`.
+4. [x] `.env` completado em 2026-12-01 (senhas geradas por script, só locais; `AVAILABLE_TARGET_LANGUAGES=["zh-CN"]`; voz ainda não configurada). Era: Completar o `.env` para o stack: `POSTGRES_*`, `REDIS_PASSWORD`, `SECRET_KEY` (gerar, ex. `openssl rand -hex 32`),
        `DATA_PATH`, `AVAILABLE_TARGET_LANGUAGES`, `ALLOW_REGISTRATION`, e voz: `TTS_PROVIDER=local`/`STT_PROVIDER=local`
        (Kokoro/Whisper locais; ver nota abaixo) — a decisão de voz ainda NÃO foi tomada/testada.
 5. [ ] Subir: `docker compose -f docker-compose.dev.yml -f docker-compose.local.yml --env-file .env up -d --build`
