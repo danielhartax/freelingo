@@ -27,6 +27,16 @@
   `gen_test.py` copiado para /tmp) mostrou lição mais suave, com pinyin + português em cada frase.
 - Lição 1 antiga (não concluída) APAGADA do banco em 2026-12-01 com autorização do usuário (exercises cai em cascata).
 
+## Voz (em andamento, 2026-12-01 madrugada)
+- Causa do "áudio mudo" e do "não reconhece": o compose de dev não tem os serviços de voz (log: `Name or service not known`).
+- Adicionados ao `docker-compose.local.yml`: `kokoro` (ghcr.io/remsky/kokoro-fastapi-gpu:latest, cu126 para RTX 2060) e
+  `whisper` (onerahmet/openai-whisper-asr-webservice:latest-gpu, modelo large-v3-turbo). `.env`: `TTS_PROVIDER=local`,
+  `TTS_VOICE=zf_xiaoxiao`, `STT_PROVIDER=local`, `STT_MODEL=large-v3-turbo`.
+- O usuário PRECISA de conversa por voz para treinar pronúncia (decisão dele). Limite honesto: Whisper só transcreve; não
+  nota tons. Serve como proxy (se transcreve certo, a pronúncia chegou perto).
+- Teste: `_local/tests/voice_roundtrip.py` (Kokoro fala → Whisper transcreve → compara), rodado dentro do container do backend.
+- O pull do Kokoro falhou 1x por TLS timeout; refeito em loop. Se falhar de novo, tentar `docker pull` manual.
+
 ## Pendente (em ordem)
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).

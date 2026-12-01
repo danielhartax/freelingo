@@ -11,3 +11,36 @@ services:
   frontend:
     ports: !override
       - "127.0.0.1:3000:3000"
+
+  # Voz (TTS) local: Kokoro-FastAPI. Imagem ":latest" = cu126 (serve para RTX 2060/Turing; a cu128 é só para RTX 50).
+  # O compose de dev do projeto não traz este serviço, por isso ele fica aqui.
+  kokoro:
+    image: ghcr.io/remsky/kokoro-fastapi-gpu:latest
+    container_name: freelingo-kokoro
+    restart: unless-stopped
+    environment:
+      - PYTHONUNBUFFERED=1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  # Reconhecimento de voz (STT) local: faster-whisper. Necessário para a conversa por voz e exercícios de pronúncia.
+  # large-v3-turbo é bom em mandarim e cabe numa GPU de 6 GB junto com o Kokoro (o LLM está na nuvem).
+  whisper:
+    image: onerahmet/openai-whisper-asr-webservice:latest-gpu
+    container_name: freelingo-whisper
+    restart: unless-stopped
+    environment:
+      - ASR_MODEL=${STT_MODEL:-large-v3-turbo}
+      - ASR_ENGINE=${STT_ENGINE:-faster_whisper}
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
