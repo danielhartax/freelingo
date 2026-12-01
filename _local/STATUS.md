@@ -19,6 +19,7 @@
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).
 3. [ ] Instalar **WSL2** e depois o **Docker Desktop** (nenhum dos dois instalado). Passos, um por vez com o usuário:
+       **Progresso 2026-12-01: (a) e (b) feitos (`wsl --install --no-distribution` concluído); falta reiniciar o PC (c).**
        (a) abrir PowerShell como administrador; (b) `wsl --install --no-distribution`; (c) reiniciar o PC;
        (d) instalar Docker Desktop (`winget install -e --id Docker.DockerDesktop`) e aceitar os termos; (e) abrir, esperar
        o ícone ficar verde; (f) `docker --version` e `docker run hello-world`.
