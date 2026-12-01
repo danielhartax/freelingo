@@ -15,6 +15,12 @@
 - Não rodado ainda: testes do backend (toolchain é bash/macOS-Linux) e o app. Python local é 3.13 e o código exige
   3.14 (`except A, B:`), então `py_compile` local falha em `llm_adapter.py` linha 723 — é do upstream, não do patch.
 
+## Como usar no dia a dia (atalhos criados em 2026-12-01)
+- **`iniciar-freelingo.bat`** (duplo clique, na raiz do projeto): liga o Docker Desktop se estiver fechado, sobe os
+  containers, espera a página responder e abre http://localhost:3000. Com o argumento `teste` não abre o navegador.
+- **`parar-freelingo.bat`**: desliga os containers (dados ficam em `.\data`). Ainda não testado (para não derrubar o app em uso).
+- O usuário definiu o plano **A1** de mandarim no app em 2026-12-01.
+
 ## Pendente (em ordem)
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).
