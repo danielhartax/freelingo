@@ -37,6 +37,17 @@
 - Teste: `_local/tests/voice_roundtrip.py` (Kokoro fala → Whisper transcreve → compara), rodado dentro do container do backend.
 - O pull do Kokoro falhou 1x por TLS timeout; refeito em loop. Se falhar de novo, tentar `docker pull` manual.
 
+## PROBLEMA ABERTO (2026-12-01, madrugada): disco C: cheio, Docker não inicia
+- Kokoro baixado (imagem 12,8 GB). O pull do Whisper falhou com "Espaço insuficiente no disco".
+- C: tem ~0,2 GB livres; D: tem ~460 GB. O Docker guarda tudo em `C:\Users\sradw\AppData\Local\Docker\wsl\disk\docker_data.vhdx`
+  (37 GB) e agora o daemon responde "Docker Desktop is unable to start". O FreeLingo está FORA DO AR até resolver.
+- Os dados do app (banco, áudio) ficam em `D:\Projetos Hartax\Freelingo\data` (bind mount), não no vhdx; o que está no
+  vhdx (imagens, cache) é descartável e baixável de novo.
+- Correção planejada (não aplicada de madrugada por ser delicada): Docker Desktop > Settings > Resources > Advanced >
+  "Disk image location" = `D:\Docker` > Apply & restart. Se o Docker não abrir por falta de espaço, liberar alguns GB no C:
+  primeiro (lixeira, `%TEMP%`, Limpeza de Disco) e então mover. Depois: `docker pull onerahmet/openai-whisper-asr-webservice:latest-gpu`,
+  subir `kokoro whisper backend` e rodar `_local/tests/voice_roundtrip.py` dentro do container do backend.
+
 ## Pendente (em ordem)
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).
