@@ -1,5 +1,9 @@
 # STATUS — onde paramos (atualize sempre)
 
+> **2026-12-01: USUÁRIO DESISTIU DO FREELINGO.** Docker Desktop foi desinstalado e `C:\Users\sradw\AppData\Local\Docker`
+> (37 GB) apagado; C: voltou a ter ~41 GB livres. As seções abaixo são histórico; nada nelas está instalado/rodando.
+> Mantido: o clone/fork (código, `_local/`, `.env` local), WSL (sem distros) e o Ollama pré-existente. Não retomar sem o usuário pedir.
+
 Última atualização: 2026-11-30 (conta Claude da empresa) — fork criado, patch aplicado, falta Docker
 
 ## Feito
