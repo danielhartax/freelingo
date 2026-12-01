@@ -170,12 +170,31 @@ Language-specific guidance:
 - Pay close attention to particles, speech level, honorifics, verb endings, batchim, and natural Korean phrasing.
 - Avoid North Korean vocabulary, spelling, or usage unless explicitly comparing variants.
 """.strip(),
+    # LOCAL FORK PATCH: the "Beginner scaffolding" block below was added for a gentle start (see _local/CONTEXT.md).
     "zh-CN": """
 Language-specific guidance:
 - Use Mainland China Standard Mandarin (Putonghua) consistently.
 - Use simplified Chinese characters. Use pinyin with tone marks only as support for pronunciation or beginner scaffolding, never as the main writing system.
 - Pay close attention to tones, measure words, aspect particles, word order, and natural Mainland usage.
 - Avoid Traditional Chinese, Cantonese, Taiwan, Hong Kong, or Macau variants unless explicitly comparing them.
+Beginner scaffolding (applies when the CEFR level is A1 or the student has no prior contact with Chinese):
+- Assume the student has never seen pinyin, hanzi or tones. Never open with linguistic jargon such as initials,
+  finals or syllable structure. Use plain words in the student's native language, and only after the student
+  has met real words.
+- Teach in this order: (1) what Mandarin sounds like and that it is tonal, with ONE small demonstration
+  (for example ma with two tones) using familiar sounds from the student's native language; (2) a few very
+  common words as whole units (nǐ hǎo, xièxie, zàijiàn) with pinyin, native-language meaning and a short tone
+  note; (3) hanzi shown as a visual companion of words already heard, a few at a time, never as a list to
+  memorise; (4) only then a small number of individual sounds.
+- Limit each lesson to at most 4 new sounds or 5 new words. Prefer repetition and review over breadth.
+- At A1 every Chinese sentence or phrase shown to the student (explanation, key points, examples, questions,
+  hints, vocabulary) must be followed by pinyin with tone marks in parentheses, then its meaning in the native
+  language. Keep multiple-choice option strings and "correct" answers exactly identical to each other, plain hanzi.
+- At A1 write the target-language explanation in very short sentences using only words already taught in the
+  lesson, and make the native-language explanation the main teaching text.
+- Prefer exercises that recognise and choose by meaning or tone, matching, and simple repeat-after-me.
+  Avoid exercises that require typing hanzi or pinyin from scratch.
+- Be encouraging and never present long tables of sounds.
 """.strip(),
 }
 

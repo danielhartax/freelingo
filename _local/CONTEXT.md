@@ -53,7 +53,12 @@ Tudo marcado no código com `LOCAL FORK PATCH`. Para listar: `git grep -n "LOCAL
    como a NVIDIA (`OLLAMA_BASE_URL=https://integrate.api.nvidia.com`; o código acrescenta `/v1`).
 3. `docker-compose.local.yml` (arquivo novo, só nosso): repassa `NVIDIA_API_KEY` ao backend como `OLLAMA_API_KEY`.
    Subir com `-f docker-compose.dev.yml -f docker-compose.local.yml`.
-4. `CLAUDE.md` e `_local/` (documentação e testes). `_local/tests/compare_models.py` compara modelos.
+4. `backend/app/services/prompts/common.py`, bloco `zh-CN` do `_LANGUAGE_PROMPT_OVERLAYS`: acrescentado "Beginner scaffolding"
+   (começo suave para iniciante absoluto: sem jargão de iniciais/finais, pinyin + tradução em toda frase chinesa no A1,
+   no máx. 4 sons/5 palavras por lição, exercícios de reconhecimento). Esse bloco entra em TODOS os prompts do mandarim
+   (lição, chat, nivelamento, flashcards). O currículo em si (`backend/app/data/zh/`) NÃO foi alterado: a unidade 1 continua
+   "拼音、声调和问候". Se ainda ficar duro, o próximo passo seria uma "unidade 0" nova no currículo (patch maior).
+5. `CLAUDE.md` e `_local/` (documentação e testes). `_local/tests/compare_models.py` compara modelos.
 
 ### Configuração do LLM escolhida
 - Provedor: NVIDIA build (`https://integrate.api.nvidia.com/v1`), modelo `nvidia/nemotron-3-ultra-550b-a55b`.
@@ -64,5 +69,5 @@ Tudo marcado no código com `LOCAL FORK PATCH`. Para listar: `git grep -n "LOCAL
 
 ### Ao atualizar do upstream
 `git fetch upstream && git merge upstream/main`. Se houver conflito, será em `config.py` ou `llm_adapter.py`:
-manter a versão do upstream e reaplicar as linhas `LOCAL FORK PATCH` (são 4 linhas no total). Depois rodar
+manter a versão do upstream e reaplicar as linhas `LOCAL FORK PATCH` (config.py, llm_adapter.py e o bloco zh-CN em prompts/common.py). Depois rodar
 `git grep -n "LOCAL FORK PATCH"` para conferir que continuam lá.

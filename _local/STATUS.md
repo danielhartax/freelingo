@@ -21,6 +21,13 @@
 - **`parar-freelingo.bat`**: desliga os containers (dados ficam em `.\data`). Ainda não testado (para não derrubar o app em uso).
 - O usuário definiu o plano **A1** de mandarim no app em 2026-12-01.
 
+## Feedback do usuário sobre a 1ª lição (2026-12-01)
+- A lição 1 (a1-unit-1, grammar, id 1 na tabela `lessons`) veio "hostil": hanzi/pinyin e consoantes/vogais logo de início.
+- Ação: patch do bloco zh-CN em `prompts/common.py` (ver CONTEXT). Teste de geração no container (script
+  `gen_test.py` copiado para /tmp) mostrou lição mais suave, com pinyin + português em cada frase.
+- A lição 1 antiga continua gravada no banco (não concluída). Para ver a nova, é preciso regenerar (apagar a linha da lição
+  1 ou o plano) — pedir confirmação ao usuário antes de apagar dados.
+
 ## Pendente (em ordem)
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).
