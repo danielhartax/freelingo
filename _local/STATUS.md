@@ -19,12 +19,18 @@
 1. [x] **Fork criado pelo usuário em 2026-11-30:** https://github.com/danielhartax/freelingo (SSH `git@github.com:danielhartax/freelingo.git`).
 2. [x] `origin` aponta para o fork; primeiro commit/push de CLAUDE.md, _local/, patch e docker-compose.local.yml (ver `git log`).
 3. [x] WSL2 (3.0.5.0) e Docker Desktop (29.10.1, Compose 5.8.1) instalados e testados com hello-world em 2026-12-01.
-       Em shells novos do Claude o docker pode não estar no PATH: `$env:Path += ";C:\Program Files\Docker\Dockeresourcesin"`.
+       Em shells novos do Claude o docker pode não estar no PATH: `$env:Path += ";C:\Program Files\Docker\Docker
+esourcesin"`.
 4. [x] `.env` completado em 2026-12-01 (senhas geradas por script, só locais; `AVAILABLE_TARGET_LANGUAGES=["zh-CN"]`; voz ainda não configurada). Era: Completar o `.env` para o stack: `POSTGRES_*`, `REDIS_PASSWORD`, `SECRET_KEY` (gerar, ex. `openssl rand -hex 32`),
        `DATA_PATH`, `AVAILABLE_TARGET_LANGUAGES`, `ALLOW_REGISTRATION`, e voz: `TTS_PROVIDER=local`/`STT_PROVIDER=local`
        (Kokoro/Whisper locais; ver nota abaixo) — a decisão de voz ainda NÃO foi tomada/testada.
-5. [ ] Subir: `docker compose -f docker-compose.dev.yml -f docker-compose.local.yml --env-file .env up -d --build`
-       (o `run-dev.sh` usa Keychain do macOS; não serve no Windows) e abrir http://localhost:3000.
+5. [x] **App no ar em 2026-12-01** (postgres, redis, backend, frontend): http://localhost:3000 (API em :8000/docs).
+       Comando: `$env:Path += ";C:\Program Files\Docker\Docker\resources\bin"` e então
+       `docker compose -f docker-compose.dev.yml -f docker-compose.local.yml --env-file .env up -d --build`.
+       Parar: `docker compose -f docker-compose.dev.yml -f docker-compose.local.yml --env-file .env down`.
+       Problema resolvido: `localhost:3000` travava por causa da porta IPv6 do Docker Desktop; o overlay
+       `docker-compose.local.yml` prende o frontend em `127.0.0.1:3000` (`ports: !override`). A 1ª visita a cada rota
+       compila (3–25 s). Voz (Kokoro/Whisper) NÃO está no compose de dev: ainda sem decisão/teste.
 6. [ ] Registrar primeiro usuário (vira admin), nativo = português, estudo = Chinese (zh-CN), fazer o nivelamento.
 7. [ ] Testar uma lição real: JSON válido, tons, latência, erros 429 (limite 40 rpm). Se ruim, trocar `OLLAMA_MODEL`
        para o reserva ou apontar para o Ollama local (11434) sem mudar código.
